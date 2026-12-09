@@ -19,7 +19,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - ruby-version: '3.2.2'
+          - ruby-version: '3.2.11'
             database-adapter: 'mysql2'
             database-user: 'root'
             database-password: 'root'
@@ -31,7 +31,7 @@ jobs:
             database-password: 'root'
             database-port: '3306'
             docker-compose-file: 'docker-compose.ci.mysql.yml'
-          - ruby-version: '3.2.2'
+          - ruby-version: '3.2.11'
             database-adapter: 'postgresql'
             database-user: 'postgres'
             database-password: 'postgres'
