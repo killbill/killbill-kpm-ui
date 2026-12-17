@@ -26,7 +26,11 @@ jobs:
         with:
           ruby-version: '3.2.11'
       - name: Download Ruby dependencies
+        # hitimes 1.3.1 (ld-eventsource 1.x -> socketry) passes mismatched function pointers to
+        # Ruby's C API, which recent GCC (ubuntu-latest) rejects by default: downgrade that to
+        # a warning so its C extension still builds on MRI.
         run: |
+          bundle config set --local build.hitimes --with-cflags=-Wno-error=incompatible-pointer-types
           bundle install
       - name: Tag repository
         run: |
