@@ -21,7 +21,11 @@ Gem::Specification.new do |s|
   s.metadata['rubygems_mfa_required'] = 'true'
   s.add_dependency 'killbill-assets-ui', '>= 1.1.0'
   s.add_dependency 'killbill-client'
-  s.add_dependency 'ld-eventsource', '>= 1.0.1', '< 3'
+  # Keep 1.x: ld-eventsource 2.x pulls in http -> llhttp-ffi, whose native library is
+  # compiled at install time for the installing machine only, so a JRuby war built on
+  # Linux no longer boots on Windows (killbill/killbill-admin-ui-standalone#147).
+  # 1.x only depends on socketry/http_tools; hitimes ships a pure-Java gem for JRuby.
+  s.add_dependency 'ld-eventsource', '~> 1.0.1'
   s.required_ruby_version = '>= 3.1.0'
   s.add_dependency 'rails', '~> 7.2'
 end
